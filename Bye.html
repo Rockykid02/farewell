@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>Thandeka — Before 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --night: #050914;
+  --silver: #d9dceb;
+  --muted: #a7aec5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--silver);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+/* ALL SCENES */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .65s ease, visibility .65s ease;
+  background: var(--night);
+}
+
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* SHARED ATMOSPHERE */
+
+.atmosphere {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 25%, rgba(72,94,145,.27), transparent 38%),
+    radial-gradient(ellipse at 82% 72%, rgba(129,121,173,.20), transparent 42%),
+    radial-gradient(ellipse at 50% 50%, rgba(30,49,85,.32), transparent 65%);
+  animation: atmosphereMove 16s ease-in-out infinite alternate;
+}
+
+@keyframes atmosphereMove {
+  from { transform: translate(-2%, -1%) scale(1); }
+  to { transform: translate(2%, 2%) scale(1.12); }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .10;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* INTRO */
+
+#intro {
+  z-index: 3;
+  background: #02040a;
+}
+
+#handsVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .78;
+  filter: brightness(.65);
+}
+
+.intro-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.25), rgba(3,7,18,.30) 45%, #050914 100%),
+    radial-gradient(ellipse at center, transparent 10%, rgba(0,0,0,.45) 100%);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 3;
+  width: min(90%, 760px);
+  text-align: center;
+  padding: 25px;
+}
+
+.intro-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(25px, 5vw, 43px);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: .5px;
+  opacity: 0;
+  animation: introQuote 2.2s ease 1.2s forwards;
+  text-shadow: 0 3px 25px rgba(0,0,0,.7);
+}
+
+.intro-title {
+  margin-top: 46px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(46px, 11vw, 92px);
+  letter-spacing: .22em;
+  padding-left: .22em;
+  opacity: 0;
+  animation: introTitle 2s ease 3.1s forwards;
+}
+
+.intro-subtitle {
+  margin-top: 8px;
+  color: #b9bfd2;
+  font-size: 9px;
+  letter-spacing: .38em;
+  line-height: 2;
+  opacity: 0;
+  animation: introTitle 1.6s ease 3.8s forwards;
+}
+
+.enter-btn {
+  margin-top: 38px;
+  padding: 15px 27px;
+  border: 1px solid rgba(217,220,235,.48);
+  color: var(--silver);
+  background: rgba(7,12,27,.45);
+  font-size: 10px;
+  letter-spacing: .25em;
+  cursor: pointer;
+  opacity: 0;
+  animation: introTitle 1.5s ease 4.5s forwards;
+  transition: .3s;
+}
+
+.enter-btn:hover {
+  background: rgba(217,220,235,.13);
+  border-color: var(--silver);
+  letter-spacing: .32em;
+}
+
+@keyframes introQuote {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introTitle {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SONG VIDEO BACKGROUND */
+
+#songBackground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #050914;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+#songBackground.visible {
+  opacity: 1;
+}
+
+#songBackground.fading {
+  opacity: 0;
+}
+
+/* MESSAGE SCENES */
+
+.message-scene {
+  z-index: 2;
+  background: transparent;
+}
+
+.message-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3,7,18,.77),
+      rgba(5,9,20,.79) 45%,
+      rgba(5,9,20,.86)
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(68,88,139,.20), transparent 60%),
+    radial-gradient(ellipse at 5% 90%, rgba(129,121,173,.12), transparent 42%);
+}
+
+.light-orb {
+  position: absolute;
+  z-index: 1;
+  width: 55vw;
+  height: 55vw;
+  max-width: 480px;
+  max-height: 480px;
+  border-radius: 50%;
+  background: rgba(129,121,173,.10);
+  filter: blur(85px);
+  pointer-events: none;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+
+.orb-one {
+  top: -28%;
+  left: -18%;
+}
+
+.orb-two {
+  bottom: -35%;
+  right: -15%;
+  background: rgba(67,99,157,.13);
+  animation-delay: -5s;
+}
+
+@keyframes orbFloat {
+  from { transform: translate(0,0); }
+  to { transform: translate(50px,35px); }
+}
+
+.message-content {
+  position: relative;
+  z-index: 3;
+  width: min(86%, 720px);
+  max-height: 76vh;
+  overflow-y: auto;
+  text-align: center;
+  padding: 35px 12px 55px;
+  scrollbar-width: none;
+}
+
+.message-content::-webkit-scrollbar {
+  display: none;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: .42em;
+  color: #a7abc4;
+  margin-bottom: 22px;
+  opacity: 0;
+}
+
+.message-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 8vw, 59px);
+  font-weight: 300;
+  letter-spacing: .09em;
+  line-height: 1.1;
+  margin-bottom: 28px;
+  opacity: 0;
+}
+
+.message-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 4.3vw, 25px);
+  font-weight: 300;
+  line-height: 1.65;
+  color: #d2d5e4;
+}
+
+.message-body p {
+  margin-bottom: 19px;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.message-scene.active .eyebrow {
+  animation: reveal .8s ease .2s forwards;
+}
+
+.message-scene.active .message-title {
+  animation: reveal 1s ease .35s forwards;
+}
+
+.message-scene.active .message-body p {
+  animation: reveal .85s ease forwards;
+}
+
+.message-scene.active .message-body p:nth-child(1) {
+  animation-delay: .55s;
+}
+
+.message-scene.active .message-body p:nth-child(2) {
+  animation-delay: .85s;
+}
+
+.message-scene.active .message-body p:nth-child(3) {
+  animation-delay: 1.15s;
+}
+
+.message-scene.active .message-body p:nth-child(4) {
+  animation-delay: 1.45s;
+}
+
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* NAVIGATION */
+
+.navigation {
+  position: absolute;
+  z-index: 8;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.nav-arrow {
+  width: 47px;
+  height: 47px;
+  border: 1px solid rgba(217,220,235,.35);
+  border-radius: 50%;
+  background: rgba(8,13,28,.55);
+  color: var(--silver);
+  font-size: 21px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-arrow:hover {
+  background: rgba(217,220,235,.15);
+  border-color: var(--silver);
+  transform: scale(1.07);
+}
+
+.scene-number {
+  color: #aab1c8;
+  font-size: 9px;
+  letter-spacing: .3em;
+}
+
+/* TRANSITION */
+
+#transition {
+  z-index: 4;
+  background:
+    radial-gradient(ellipse at center, #273456 0%, #101b35 35%, #050914 75%, #000 100%);
+}
+
+.transition-text {
+  position: relative;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 36px);
+  font-weight: 300;
+  letter-spacing: .1em;
+  text-align: center;
+  opacity: 0;
+  animation: transitionReveal 1.5s ease forwards;
+}
+
+@keyframes transitionReveal {
+  0% { opacity: 0; transform: translateY(12px); }
+  35%, 70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* MEMORIES VIDEO */
+
+#finale {
+  z-index: 6;
+  background: #000;
+}
+
+#memoriesVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#memoriesVideo.playing {
+  opacity: 1;
+}
+
+#memoriesVideo.video-fade-out {
+  opacity: 0;
+}
+
+.video-error {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: #000;
+  text-align: center;
+  padding: 25px;
+}
+
+.video-error.show {
+  display: flex;
+}
+
+.video-error p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+}
+
+.retry-btn {
+  border: 1px solid rgba(217,220,235,.5);
+  color: var(--silver);
+  background: transparent;
+  padding: 12px 22px;
+  letter-spacing: .2em;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* FINAL CODA */
+
+#finalCoda {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2s ease, visibility 2s ease;
+}
+
+#finalCoda.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#finalCoda.hide {
+  opacity: 0;
+}
+
+#finalCoda p {
+  color: var(--silver);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 34px);
+  font-weight: 300;
+  letter-spacing: 1px;
+  line-height: 1.7;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+#finalCoda.show p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .message-content {
+    width: 88%;
+    max-height: 74vh;
+    padding-top: 25px;
+  }
+
+  .message-body {
+    font-size: 20px;
+    line-height: 1.55;
+  }
+
+  .navigation {
+    bottom: 17px;
+  }
+
+  .nav-arrow {
+    width: 43px;
+    height: 43px;
+  }
+
+  .intro-title {
+    letter-spacing: .15em;
+    padding-left: .15em;
+  }
+}
+
+@media (max-height: 650px) {
+  .message-content {
+    max-height: 70vh;
+  }
+
+  .message-body {
+    font-size: 18px;
+  }
+
+  .navigation {
+    bottom: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SONG VIDEO: ONE CONTINUOUS VIDEO BEHIND BOTH MESSAGES -->
+<video id="songBackground" playsinline preload="auto">
+  <source src="assets/song.mp4" type="video/mp4">
+</video>
+
+
+<!-- INTRODUCTION -->
+<section class="scene active" id="intro">
+
+  <video id="handsVideo" autoplay muted playsinline preload="auto">
+    <source src="assets/hands.mp4" type="video/mp4">
+  </video>
+
+  <div class="intro-shade"></div>
+  <div class="grain"></div>
+
+  <div class="intro-content">
+
+    <p class="intro-quote">
+      Some people leave memories<br>
+      that time cannot erase.
+    </p>
+
+    <h1 class="intro-title">THANDEKA</h1>
+
+    <p class="intro-subtitle">
+      BEFORE THIS YEAR BECOMES A MEMORY
+    </p>
+
+    <button class="enter-btn" id="enterButton">
+      ENTER THE STORY
+    </button>
+
+  </div>
+</section>
+
+
+<!-- MESSAGE ONE -->
+<section class="scene message-scene" id="messageOne">
+
+  <div class="light-orb orb-one"></div>
+  <div class="light-orb orb-two"></div>
+  <div class="grain"></div>
+
+  <div class="message-content">
+
+    <p class="eyebrow">A MOMENT OF GRATITUDE</p>
+
+    <h2 class="message-title">Special Someone Worthy Remembering </h2>
+
+    <div class="message-body">
+
+      <p>
+        Before The year Closes ,Thandeka  I just want to say thank you.
+        Thank you for the laughter, the comfort, and the quiet
+        moments that made ordinary days feel special.
+      </p>
+
+      <p>
+        There was a time when I felt safe with you, and for a while,
+        my heart truly believed we were writing a story that would last.
+      </p>
+
+      <p>
+        I know you cared for me in the best way you could,Comfort me EVERYTHING IS GONNA BR FINE, and I'll
+        always be grateful for that. Even though our journey didn't
+        reach the ending I once imagined, the memories we created
+        will always have a place in my heart.
+      </p>
+
+      <p>
+        I won't forget the chapters where you were part of my life.
+        And as our story reaches its final page, my only wish is that
+        life treats you kindly. Take care of yourself. Thank you for
+        being a beautiful part of my story and i really really loved it....
+      </p>
+
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="nav-arrow" id="backToIntro" aria-label="Previous scene">←</button>
+    <span class="scene-number">01 / 02</span>
+    <button class="nav-arrow" id="toMessageTwo" aria-label="Next scene">→</button>
+  </div>
+
+</section>
+
+
+<!-- TRANSITION BETWEEN MESSAGES -->
+<section class="scene" id="transition">
+
+  <div class="atmosphere"></div>
+  <div class="grain"></div>
+
+  <p class="transition-text">
+    And before the year comes to an end...
+  </p>
+
+</section>
+
+
+<!-- MESSAGE TWO -->
+<section class="scene message-scene" id="messageTwo">
+
+  <div class="light-orb orb-one"></div>
+  <div class="light-orb orb-two"></div>
+  <div class="grain"></div>
+
+  <div class="message-content">
+
+    <p class="eyebrow">ONE LAST THING</p>
+
+    <h2 class="message-title">BEFORE 2026 ENDS</h2>
+
+    <div class="message-body">
+
+      <p>
+        Before 2026 ends, I just want you to know that I'm thankful
+        you became part of my year once again . Whatever happened between us,
+        whether good or bad, you will always be part of my 2026 story.
+      </p>
+
+      <p>
+        I'm sorry for the times I misunderstood you, for the words
+        I said out of emotion, and for the moments I couldn't
+        understand you.
+      </p>
+
+      <p>
+        As we welcome 2027, I wish you genuine happiness, peace of
+        mind, good health, and success in everything you do. I don't
+        know what the next year has in store for us, but I hope life
+        treats you kindly.
+      </p>
+
+      <p>
+        Thank you for being part of my 2026,I will forever CHERISH YOU . Take care always,
+        and may 2027 be kinder to both of us. ❤️
+      </p>
+
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="nav-arrow" id="backToOne" aria-label="Previous scene">←</button>
+    <span class="scene-number">02 / 02</span>
+    <button class="nav-arrow" id="toFinale" aria-label="Watch memories">→</button>
+  </div>
+
+</section>
+
+
+<!-- FINAL MEMORIES VIDEO -->
+<section class="scene" id="finale">
+
+  <video id="memoriesVideo" playsinline preload="auto">
+    <source src="assets/memories.mp4" type="video/mp4">
+  </video>
+
+  <div class="video-error" id="videoError">
+    <p>Your memories video couldn't start.</p>
+    <button class="retry-btn" id="retryVideo">PLAY VIDEO</button>
+  </div>
+
+</section>
+
+
+<!-- FINAL WORDS -->
+<div id="finalCoda">
+  <p>And just like that, 2026 became a memory i will forever love and chrish .</p>
+</div>
+
+
+<script>
+const intro = document.getElementById("intro");
+const messageOne = document.getElementById("messageOne");
+const transition = document.getElementById("transition");
+const messageTwo = document.getElementById("messageTwo");
+const finale = document.getElementById("finale");
+
+const handsVideo = document.getElementById("handsVideo");
+const songBackground = document.getElementById("songBackground");
+const memoriesVideo = document.getElementById("memoriesVideo");
+
+const videoError = document.getElementById("videoError");
+const finalCoda = document.getElementById("finalCoda");
+
+let transitionTimer = null;
+let finaleStarted = false;
+let codaStarted = false;
+let songStarted = false;
+
+
+/* SHOW A SCENE */
+
+function showScene(scene) {
+
+  document.querySelectorAll(".scene").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  scene.classList.add("active");
+
+  // Replay message animations when revisiting a message.
+  if (scene.classList.contains("message-scene")) {
+
+    const content = scene.querySelector(".message-content");
+    content.scrollTop = 0;
+
+    scene.querySelectorAll(
+      ".eyebrow, .message-title, .message-body p"
+    ).forEach(element => {
+
+      element.style.animation = "none";
+      void element.offsetWidth;
+      element.style.animation = "";
+
+    });
+  }
+}
+
+
+/* START THE SONG VIDEO WHEN THE STORY BEGINS */
+
+async function startSongVideo() {
+
+  if (songStarted) return;
+
+  songStarted = true;
+
+  songBackground.currentTime = 0;
+  songBackground.muted = false;
+  songBackground.volume = 0.85;
+
+  try {
+
+    await songBackground.play();
+    songBackground.classList.add("visible");
+
+  } catch (error) {
+
+    songStarted = false;
+
+    alert(
+      "The song video could not play. Check that assets/song.mp4 exists and try again."
+    );
+
+  }
+}
+
+
+/* ENTER THE STORY */
+
+document.getElementById("enterButton").addEventListener("click", async () => {
+
+  await startSongVideo();
+
+  if (!songStarted) return;
+
+  showScene(messageOne);
+
+});
+
+
+/* GO BACK TO INTRO */
+
+document.getElementById("backToIntro").addEventListener("click", () => {
+
+  showScene(intro);
+
+});
+
+
+/* MESSAGE ONE TO MESSAGE TWO */
+
+document.getElementById("toMessageTwo").addEventListener("click", () => {
+
+  showScene(transition);
+
+  clearTimeout(transitionTimer);
+
+  transitionTimer = setTimeout(() => {
+
+    showScene(messageTwo);
+
+  }, 1800);
+
+});
+
+
+/* MESSAGE TWO TO MESSAGE ONE */
+
+document.getElementById("backToOne").addEventListener("click", () => {
+
+  clearTimeout(transitionTimer);
+  showScene(messageOne);
+
+});
+
+
+/* FADE OUT THE SONG VIDEO AND ITS AUDIO */
+
+function fadeOutSongVideo() {
+
+  return new Promise(resolve => {
+
+    const duration = 1400;
+    const steps = 28;
+    const startingVolume = songBackground.volume;
+    let step = 0;
+
+    songBackground.classList.add("fading");
+
+    const fade = setInterval(() => {
+
+      step++;
+
+      songBackground.volume = Math.max(
+        0,
+        startingVolume * (1 - step / steps)
+      );
+
+      if (step >= steps) {
+
+        clearInterval(fade);
+
+        songBackground.pause();
+        songBackground.currentTime = 0;
+        songBackground.volume = 0.85;
+
+        songBackground.classList.remove("visible");
+        songBackground.classList.remove("fading");
+
+        resolve();
+
+      }
+
+    }, duration / steps);
+
+  });
+
+}
+
+
+/* START MEMORIES VIDEO */
+
+async function startFinale() {
+
+  if (finaleStarted) return;
+
+  finaleStarted = true;
+
+  // Stop the song video before showing the memories.
+  await fadeOutSongVideo();
+
+  showScene(finale);
+
+  memoriesVideo.currentTime = 0;
+  memoriesVideo.volume = 1;
+  memoriesVideo.muted = false;
+
+  videoError.classList.remove("show");
+
+  try {
+
+    await memoriesVideo.play();
+
+    memoriesVideo.classList.add("playing");
+
+  } catch (error) {
+
+    videoError.classList.add("show");
+    finaleStarted = false;
+
+  }
+
+}
+
+
+/* FINAL ARROW */
+
+document.getElementById("toFinale").addEventListener("click", () => {
+
+  startFinale();
+
+});
+
+
+/* RETRY IF MEMORIES VIDEO DOES NOT PLAY */
+
+document.getElementById("retryVideo").addEventListener("click", () => {
+
+  startFinale();
+
+});
+
+
+/* WHEN THE MEMORIES VIDEO ENDS */
+
+memoriesVideo.addEventListener("ended", () => {
+
+  if (codaStarted) return;
+
+  codaStarted = true;
+
+  // Fade away the video after its ending credits.
+  memoriesVideo.classList.add("video-fade-out");
+
+  // Two seconds of complete darkness.
+  setTimeout(() => {
+
+    finalCoda.classList.add("show");
+
+    // Keep the final sentence visible for five seconds.
+    setTimeout(() => {
+
+      finalCoda.classList.add("hide");
+
+      // Leave the screen completely black.
+      setTimeout(() => {
+
+        finalCoda.classList.remove("show");
+
+      }, 2200);
+
+    }, 5000);
+
+  }, 2000);
+
+});
+
+
+/* VIDEO ERROR HANDLING */
+
+memoriesVideo.addEventListener("error", () => {
+
+  if (finale.classList.contains("active")) {
+
+    videoError.classList.add("show");
+    finaleStarted = false;
+
+  }
+
+});
+
+
+/* INTRO VIDEO IS SILENT */
+
+handsVideo.muted = true;
+
+handsVideo.play().catch(() => {
+  // The intro remains visible if autoplay is restricted.
+});
+
+</script>
+
+</body>
+</html>
